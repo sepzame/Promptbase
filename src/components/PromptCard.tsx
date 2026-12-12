@@ -153,43 +153,43 @@ export const PromptCard: React.FC<PromptCardProps> = ({
       </div>
 
       {/* Footer: Feedback Rating (+ / -) & Action Buttons */}
-      <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between gap-3">
+      <div className="pt-3 border-t border-neutral-800/80 flex flex-wrap items-center justify-between gap-2">
         {/* Useful / Not useful feedback (+/-) */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 min-w-0">
           <div className="flex items-center bg-neutral-950/80 border border-neutral-800 rounded-lg p-0.5">
             <button
               onClick={() => onVote(prompt.id, 1)}
-              className={`p-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1 text-xs ${
+              className={`px-1.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 text-[11px] ${
                 userVote === 1
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                   : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'
               }`}
               title="Helpful / Worked as intended"
             >
-              <ThumbsUp className="w-3.5 h-3.5" />
-              <span className="font-mono tabular-nums text-[11px] font-medium">
+              <ThumbsUp className="w-3 h-3 shrink-0" />
+              <span className="font-mono tabular-nums font-medium">
                 {prompt.upvotes}
               </span>
             </button>
 
             <button
               onClick={() => onVote(prompt.id, -1)}
-              className={`p-1.5 rounded-md transition-all cursor-pointer flex items-center gap-1 text-xs ${
+              className={`px-1.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 text-[11px] ${
                 userVote === -1
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                   : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800'
               }`}
               title="Not working as intended"
             >
-              <ThumbsDown className="w-3.5 h-3.5" />
-              <span className="font-mono tabular-nums text-[11px] font-medium">
+              <ThumbsDown className="w-3 h-3 shrink-0" />
+              <span className="font-mono tabular-nums font-medium">
                 {prompt.downvotes}
               </span>
             </button>
           </div>
 
           <span
-            className="text-[11px] text-neutral-500 hidden sm:inline ml-1 font-mono"
+            className="text-[11px] text-neutral-500 hidden sm:inline ml-0.5 font-mono shrink-0"
             title={`${helpfulPercentage}% positive usefulness rating`}
           >
             {helpfulPercentage}%
@@ -197,11 +197,11 @@ export const PromptCard: React.FC<PromptCardProps> = ({
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 shrink-0">
           {/* Copy Prompt */}
           <button
             onClick={handleCopy}
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer ${
+            className={`flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer whitespace-nowrap ${
               copied
                 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
                 : 'bg-neutral-800/80 border-neutral-700/80 text-neutral-200 hover:bg-neutral-700'
@@ -210,12 +210,12 @@ export const PromptCard: React.FC<PromptCardProps> = ({
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3 h-3 shrink-0" />
                 <span className="hidden sm:inline">Copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="w-3 h-3 shrink-0" />
                 <span className="hidden sm:inline">Copy</span>
               </>
             )}
@@ -224,20 +224,20 @@ export const PromptCard: React.FC<PromptCardProps> = ({
           {/* Customize Variables */}
           <button
             onClick={() => onCustomize(prompt)}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-neutral-800/80 border border-neutral-700/80 text-neutral-200 hover:bg-neutral-700 hover:text-white transition-all cursor-pointer"
+            className="flex items-center gap-1 px-2 py-1.5 text-[11px] font-medium rounded-lg bg-neutral-800/80 border border-neutral-700/80 text-neutral-200 hover:bg-neutral-700 hover:text-white transition-all cursor-pointer whitespace-nowrap"
             title="Fill in placeholders and customize"
           >
-            <Sliders className="w-3.5 h-3.5 text-amber-400" />
+            <Sliders className="w-3 h-3 text-amber-400 shrink-0" />
             <span className="hidden sm:inline">Customize</span>
           </button>
 
           {/* Try on LLM */}
           <button
             onClick={() => onRunLLM(prompt)}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-sans shadow-sm transition-all cursor-pointer select-none"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-sans shadow-sm transition-all cursor-pointer select-none whitespace-nowrap"
             title="Test prompt instantly with AI model"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
+            <Play className="w-3 h-3 fill-current shrink-0" />
             <span>Try</span>
           </button>
         </div>
