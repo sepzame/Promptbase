@@ -1,0 +1,7 @@
+{
+  "name": "PromptLoom - Community Prompt Library & LLM Playground",
+  "description": "Discover, customize, and instantly test community-crafted AI prompts across platforms without logins or paywalls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

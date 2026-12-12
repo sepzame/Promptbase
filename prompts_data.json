@@ -1,0 +1,406 @@
+[
+  {
+    "id": "p-1790259159034-11pst",
+    "title": "Test Prompt",
+    "description": "Test Desc",
+    "promptTemplate": "Explain {{concept}} to {{audience}}",
+    "category": "Education",
+    "tags": [
+      "test"
+    ],
+    "author": "Tester",
+    "platforms": [
+      "Gemini"
+    ],
+    "variables": [
+      {
+        "name": "concept",
+        "label": "Concept",
+        "placeholder": "Enter concept...",
+        "defaultValue": ""
+      },
+      {
+        "name": "audience",
+        "label": "Audience",
+        "placeholder": "Enter audience...",
+        "defaultValue": ""
+      }
+    ],
+    "upvotes": 1,
+    "downvotes": 0,
+    "testCount": 0,
+    "createdAt": "2026-09-24T14:12:39.034Z"
+  },
+  {
+    "id": "p-1",
+    "title": "Senior Staff Code Review & Security Hardening",
+    "description": "Thorough production-level review analyzing algorithmic complexity, subtle edge cases, OWASP vulnerabilities, and modern idiomatic patterns.",
+    "promptTemplate": "You are a Principal Software Engineer and Security Specialist reviewing this {{language}} implementation.\n\nCode to inspect:\n```{{language}}\n{{code_snippet}}\n```\n\nPrimary review goals: {{focus_areas}}\nProduction requirements: Zero runtime panics, sub-50ms latency tolerance, idiomatic error propagation.\n\nDeliver your analysis in this structured format:\n1. Executive Summary: Architecture & logic integrity evaluation\n2. Security & Edge Case Audit: Concrete failure modes and mitigation\n3. Refactored Implementation: Clean, idiomatic, fully commented code with zero placeholders\n4. Performance & Big-O Benchmark analysis",
+    "category": "Coding",
+    "tags": [
+      "refactoring",
+      "clean-code",
+      "security",
+      "performance"
+    ],
+    "author": "Elena Vance (Staff SRE)",
+    "platforms": [
+      "Gemini",
+      "Claude",
+      "ChatGPT"
+    ],
+    "variables": [
+      {
+        "name": "language",
+        "label": "Language",
+        "defaultValue": "TypeScript",
+        "placeholder": "e.g. TypeScript, Python, Go, Rust"
+      },
+      {
+        "name": "code_snippet",
+        "label": "Code Snippet",
+        "defaultValue": "async function fetchUserData(userId: string) {\n  const res = await fetch('/api/user/' + userId);\n  const data = await res.json();\n  localStorage.setItem('user_' + userId, JSON.stringify(data));\n  return data;\n}",
+        "placeholder": "Paste code here..."
+      },
+      {
+        "name": "focus_areas",
+        "label": "Focus Areas",
+        "defaultValue": "Error handling, input sanitization, caching strategy, TypeScript strictness",
+        "placeholder": "Key objectives..."
+      }
+    ],
+    "upvotes": 343,
+    "downvotes": 11,
+    "testCount": 1890,
+    "createdAt": "2026-03-12T10:00:00Z"
+  },
+  {
+    "id": "p-2",
+    "title": "Cinematic Hyperrealistic Midjourney v6 Prompt Architect",
+    "description": "Generates detailed camera specs, volumetric lighting, volumetric haze, atmospheric color grading, and aspect ratio tags for image generators.",
+    "promptTemplate": "Generate a high-detail Midjourney v6 prompt based on the following vision:\n\nSubject: {{subject}}\nMood & Atmosphere: {{mood}}\nCinematography & Lens: {{camera_lens}}\nArtistic Influences & Lighting: {{lighting_style}}\n\nOutput requirements:\n- Single continuous command ready to copy into Midjourney\n- Include specific camera gear (e.g. Hasselblad H6D-100c, Cooke Anamorphic /i Prime, 35mm film grain)\n- Specify exact color grading, environmental particulate, volumetric lighting\n- End with appropriate technical flags (--v 6.0 --ar {{aspect_ratio}} --style raw --q 2)",
+    "category": "Image Gen",
+    "tags": [
+      "midjourney",
+      "cinematography",
+      "photorealism",
+      "lighting",
+      "visual-art"
+    ],
+    "author": "Kaelen Vance",
+    "platforms": [
+      "Midjourney",
+      "Gemini"
+    ],
+    "variables": [
+      {
+        "name": "subject",
+        "label": "Subject",
+        "defaultValue": "An elderly botanical archivist examining bioluminescent ferns in an abandoned Victorian glasshouse",
+        "placeholder": "Describe main subject..."
+      },
+      {
+        "name": "mood",
+        "label": "Mood",
+        "defaultValue": "Melancholic, serene, nostalgic golden twilight",
+        "placeholder": "e.g. Cyberpunk gritty, ethereal dream"
+      },
+      {
+        "name": "camera_lens",
+        "label": "Camera Lens",
+        "defaultValue": "Leica Summilux-M 35mm f/1.4, shallow depth of field, gentle bokeh",
+        "placeholder": "e.g. Hasselblad 80mm, 50mm anamorphic"
+      },
+      {
+        "name": "lighting_style",
+        "label": "Lighting Style",
+        "defaultValue": "Dappled golden hour rays piercing through dusty shattered stained glass, subtle motes of pollen",
+        "placeholder": "e.g. Chiaroscuro, rim neon backlight"
+      },
+      {
+        "name": "aspect_ratio",
+        "label": "Aspect Ratio",
+        "defaultValue": "16:9",
+        "placeholder": "e.g. 16:9, 4:5, 21:9"
+      }
+    ],
+    "upvotes": 289,
+    "downvotes": 8,
+    "testCount": 1420,
+    "createdAt": "2026-03-14T14:30:00Z"
+  },
+  {
+    "id": "p-3",
+    "title": "Eisenhower & Chronotype Energy-Aligned Day Planner",
+    "description": "Transforms a chaotic brain-dump of tasks into an execution blueprint matching your biological peak energy windows and quadrant priorities.",
+    "promptTemplate": "You are an elite executive productivity strategist. Organize this disorganized list of tasks into an uncompromising high-leverage daily schedule.\n\nRaw Commitments & Tasks:\n{{raw_tasks}}\n\nConstraints & Schedule:\n- Available deep work hours: {{available_hours}}\n- Peak cognitive energy window: {{peak_energy_window}}\n- Energy dips / low friction slots: {{low_energy_window}}\n\nProduce:\n1. Quadrant Matrix:\n   - Q1: Urgent & Important (Fire-fighting)\n   - Q2: Non-Urgent & Important (Strategic compounders - MUST be scheduled during peak energy)\n   - Q3: Delegate / Automate\n   - Q4: Eliminate\n2. Chronotype Time-Blocked Agenda: Hourly breakdown with realistic buffer intervals\n3. Single \"Lead Domino\" Task: The 1 task that renders others easier or irrelevant",
+    "category": "Time Management",
+    "tags": [
+      "productivity",
+      "eisenhower-matrix",
+      "time-blocking",
+      "focus",
+      "executive"
+    ],
+    "author": "Devon Peak",
+    "platforms": [
+      "Gemini",
+      "Claude",
+      "ChatGPT"
+    ],
+    "variables": [
+      {
+        "name": "raw_tasks",
+        "label": "Raw Tasks",
+        "defaultValue": "- Finish Q3 budget deck\n- Reply to 47 unread client emails\n- Code review pull request #114\n- Call dental clinic for reschedule\n- Draft architecture RFC for database sharding\n- Weekly team 1:1 prep notes",
+        "placeholder": "Paste your unorganized to-do list..."
+      },
+      {
+        "name": "available_hours",
+        "label": "Available Hours",
+        "defaultValue": "9:00 AM - 5:30 PM (with 45 min lunch)",
+        "placeholder": "e.g. 8:00 AM - 4:00 PM"
+      },
+      {
+        "name": "peak_energy_window",
+        "label": "Peak Energy Window",
+        "defaultValue": "9:30 AM - 12:00 PM",
+        "placeholder": "e.g. Mornings 9-11am"
+      },
+      {
+        "name": "low_energy_window",
+        "label": "Low Energy Window",
+        "defaultValue": "2:00 PM - 3:30 PM (Post-lunch slump)",
+        "placeholder": "e.g. Mid-afternoon"
+      }
+    ],
+    "upvotes": 215,
+    "downvotes": 6,
+    "testCount": 980,
+    "createdAt": "2026-03-16T08:15:00Z"
+  },
+  {
+    "id": "p-4",
+    "title": "High-Response B2B Cold Outreach with Pain-Point Hook",
+    "description": "Generates concise, non-salesy cold emails that reference verifiable company triggers, identify specific friction, and propose a low-friction dialogue.",
+    "promptTemplate": "Draft a 3-part cold outreach email sequence tailored to this target persona.\n\nProspect Persona:\n- Title & Company: {{prospect_title_and_company}}\n- Recent Company Event / Trigger: {{company_trigger}}\n- Core Operational Bottleneck: {{operational_friction}}\n- Our Distinct Capability: {{our_solution_differentiator}}\n\nRules:\n- Keep email 1 under 95 words. Absolutely no generic openings like \"I hope this email finds you well\".\n- Frame the problem from their perspective with zero marketing jargon.\n- Soft call-to-action: low-friction interest question, NOT asking for a 30-minute demo.\n- Provide Email 1 (The Trigger Hook), Email 2 (Case proof bump 3 days later), Email 3 (Polite break-up).",
+    "category": "Writing",
+    "tags": [
+      "copywriting",
+      "sales",
+      "email",
+      "b2b",
+      "growth"
+    ],
+    "author": "Maya Sterling",
+    "platforms": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "variables": [
+      {
+        "name": "prospect_title_and_company",
+        "label": "Prospect Title & Company",
+        "defaultValue": "Head of Engineering at Series B Fintech Startup",
+        "placeholder": "e.g. VP of Product at ScaleUp Corp"
+      },
+      {
+        "name": "company_trigger",
+        "label": "Company Trigger",
+        "defaultValue": "Just expanded engineering team by 40 engineers and announced European expansion",
+        "placeholder": "Recent news, hiring sprint, funding..."
+      },
+      {
+        "name": "operational_friction",
+        "label": "Operational Friction",
+        "defaultValue": "CI/CD pipeline build times creeping over 45 minutes, stalling daily deployment velocity",
+        "placeholder": "What pain keeps them awake?"
+      },
+      {
+        "name": "our_solution_differentiator",
+        "label": "Our Solution",
+        "defaultValue": "Deterministic distributed caching engine cutting pipeline duration to under 4 minutes",
+        "placeholder": "What is your core leverage?"
+      }
+    ],
+    "upvotes": 194,
+    "downvotes": 14,
+    "testCount": 840,
+    "createdAt": "2026-03-18T16:20:00Z"
+  },
+  {
+    "id": "p-5",
+    "title": "Production Outage Post-Mortem & Blameless RCA",
+    "description": "Converts raw incident logs, Slack channel dumps, and metrics into a blameless post-mortem report with 5-Whys and preventive action items.",
+    "promptTemplate": "You are a Principal Site Reliability Engineer compiling an official blameless post-mortem for an outage.\n\nIncident Details:\n- Impacted Services: {{impacted_services}}\n- Total Duration & User Impact: {{duration_and_impact}}\n- Chronological Incident Notes:\n{{incident_timeline}}\n\nGenerate the formal document containing:\n1. Executive Summary (MTTD, MTTR, customer blast radius)\n2. Detailed Root Cause Analysis (incorporate 5-Whys analysis digging beyond human error down to architectural resilience)\n3. What Went Well vs Where We Got Lucky\n4. Concrete Action Items categorized by P0 (Immediate preventer), P1 (Observability gaps), and P2 (Process enhancements) with explicit owners and timeline targets.",
+    "category": "System Design",
+    "tags": [
+      "sre",
+      "devops",
+      "post-mortem",
+      "distributed-systems",
+      "reliability"
+    ],
+    "author": "Dave O'Connor",
+    "platforms": [
+      "Claude",
+      "Gemini",
+      "ChatGPT",
+      "DeepSeek"
+    ],
+    "variables": [
+      {
+        "name": "impacted_services",
+        "label": "Impacted Services",
+        "defaultValue": "Auth-Gateway and Payment Processing Microservice",
+        "placeholder": "Affected systems..."
+      },
+      {
+        "name": "duration_and_impact",
+        "label": "Duration & Impact",
+        "defaultValue": "42 minutes; 12.4% of checkout requests failed with HTTP 504",
+        "placeholder": "Time down, revenue loss, user percentage..."
+      },
+      {
+        "name": "incident_timeline",
+        "label": "Incident Timeline",
+        "defaultValue": "14:02 UTC: DB connection pool exhausted after unexpected cache eviction storm\n14:08 UTC: Alert fired on P99 latency > 3500ms\n14:15 UTC: On-call restarted web pods; connection storm hammered read-replicas\n14:31 UTC: Rate-limiter circuit breaker manually engaged\n14:44 UTC: Normal traffic restored after warm cache pre-filled",
+        "placeholder": "Paste raw Slack or incident log timestamps..."
+      }
+    ],
+    "upvotes": 178,
+    "downvotes": 4,
+    "testCount": 710,
+    "createdAt": "2026-03-19T11:45:00Z"
+  },
+  {
+    "id": "p-6",
+    "title": "Feynman Technique Deep-Dive Explainer",
+    "description": "Explains complex multi-layered technical, mathematical, or scientific concepts using intuitive physical analogies, pinpointing jargon traps.",
+    "promptTemplate": "Act as Richard Feynman explaining {{concept}} to {{audience_level}}.\n\nDomain context: {{domain_context}}\n\nStructure your explanation:\n1. The Core Intuition: Explain the fundamental problem this concept solves in 3 plain sentences without a single piece of jargon.\n2. The Physical Analogy: Use an everyday real-world metaphor (e.g. water pipes, libraries, postal systems, crowded rooms) to mirror the exact mechanics.\n3. Common Misconceptions: What do 90% of beginners get backwards?\n4. Interactive Thought Experiment: Walk the reader through a scenario where they predict the outcome to prove genuine comprehension.",
+    "category": "Education",
+    "tags": [
+      "feynman-technique",
+      "learning",
+      "mental-models",
+      "pedagogy"
+    ],
+    "author": "Prof. Marcus Vance",
+    "platforms": [
+      "Gemini",
+      "Claude",
+      "DeepSeek"
+    ],
+    "variables": [
+      {
+        "name": "concept",
+        "label": "Concept",
+        "defaultValue": "Zero-Knowledge Proofs (zk-SNARKs)",
+        "placeholder": "Concept name..."
+      },
+      {
+        "name": "audience_level",
+        "label": "Audience Level",
+        "defaultValue": "A smart high school student who knows basic algebra",
+        "placeholder": "e.g. 10 year old, junior programmer, non-technical CEO"
+      },
+      {
+        "name": "domain_context",
+        "label": "Domain Context",
+        "defaultValue": "Cryptographic privacy and decentralized verification",
+        "placeholder": "Field or application..."
+      }
+    ],
+    "upvotes": 310,
+    "downvotes": 5,
+    "testCount": 1650,
+    "createdAt": "2026-03-20T09:10:00Z"
+  },
+  {
+    "id": "p-7",
+    "title": "Zero-Shot TypeScript Generic Utility Type Crafter",
+    "description": "Builds complex, type-safe TypeScript conditional and mapped types with distributive behavior, deep keypaths, and infer extraction.",
+    "promptTemplate": "You are a TypeScript compiler expert. Craft a strict, type-level TypeScript utility type for the following requirement:\n\nDesired Utility Type: {{utility_name}}\nInput Data Structure / Shape:\n```ts\n{{input_interface}}\n```\n\nExpected Output Behavior:\n{{expected_behavior}}\n\nConstraints:\n- Strictly compile-time with no runtime footprint\n- Handle optional fields, readonly properties, and deeply nested objects\n- Include comprehensive negative and positive test assertions using `type Assert<T extends true> = T;`",
+    "category": "Coding",
+    "tags": [
+      "typescript",
+      "generics",
+      "type-level",
+      "developer-tools"
+    ],
+    "author": "Kenji Takahashi",
+    "platforms": [
+      "Gemini",
+      "Claude",
+      "ChatGPT"
+    ],
+    "variables": [
+      {
+        "name": "utility_name",
+        "label": "Utility Name",
+        "defaultValue": "DeepFlattenKeys<T>",
+        "placeholder": "e.g. DeepPartial<T>, StrictOmit<T, K>"
+      },
+      {
+        "name": "input_interface",
+        "label": "Input Interface",
+        "defaultValue": "interface UserProfile {\n  user: {\n    id: string;\n    settings: {\n      theme: 'dark' | 'light';\n      notifications: boolean;\n    };\n  };\n  active: boolean;\n}",
+        "placeholder": "Sample interface..."
+      },
+      {
+        "name": "expected_behavior",
+        "label": "Expected Behavior",
+        "defaultValue": "Should produce union of dot-separated string paths: \"user\" | \"user.id\" | \"user.settings\" | \"user.settings.theme\" | \"user.settings.notifications\" | \"active\"",
+        "placeholder": "Describe desired output..."
+      }
+    ],
+    "upvotes": 245,
+    "downvotes": 7,
+    "testCount": 1120,
+    "createdAt": "2026-03-21T18:00:00Z"
+  },
+  {
+    "id": "p-8",
+    "title": "SaaS Product Positioning & Competitor Tear-down",
+    "description": "Deconstructs competing products to pinpoint undefended market wedges, category creation angles, and counter-positioning hooks.",
+    "promptTemplate": "You are a Principal Product Marketing Strategist. Analyze positioning against legacy competitors.\n\nOur Product: {{our_product_description}}\nIncumbent / Rival Competitors: {{incumbent_competitors}}\nTarget Buyer ICP: {{ideal_customer_profile}}\n\nDeliver an actionable counter-positioning teardown:\n1. Competitor Flaw Mapping: What structural weakness does the competitor have that they CANNOT fix without destroying their own business model?\n2. The Wedge Narrative: 2-sentence positioning anchor defining our category.\n3. \"Anti-Feature\" Manifesto: 3 things we proudly refuse to build that incumbents clutter their UI with.\n4. Landing Page Hero Copy: 1 Headline, 1 Subhead, and 1 Value Hook.",
+    "category": "Marketing",
+    "tags": [
+      "product-marketing",
+      "positioning",
+      "saas",
+      "strategy"
+    ],
+    "author": "Chloe Dupont",
+    "platforms": [
+      "Gemini",
+      "Claude",
+      "ChatGPT"
+    ],
+    "variables": [
+      {
+        "name": "our_product_description",
+        "label": "Our Product",
+        "defaultValue": "A zero-setup, local-first internal database tool that connects directly to Postgres without shipping data to third-party clouds",
+        "placeholder": "What do you offer?"
+      },
+      {
+        "name": "incumbent_competitors",
+        "label": "Incumbent Competitors",
+        "defaultValue": "Retool and Airtable",
+        "placeholder": "Who are you competing against?"
+      },
+      {
+        "name": "ideal_customer_profile",
+        "label": "Target ICP",
+        "defaultValue": "Security-conscious FinTech & HealthTech engineering leads who fail SOC2 audits on SaaS vendor access",
+        "placeholder": "Who is writing the check?"
+      }
+    ],
+    "upvotes": 167,
+    "downvotes": 9,
+    "testCount": 620,
+    "createdAt": "2026-03-22T13:40:00Z"
+  }
+]
